@@ -28,7 +28,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     
     <!-- Custom Fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/fonts.css">
@@ -111,13 +111,14 @@
                 <div class="d-flex align-items-center">
                     <b-navbar-nav class="d-none d-lg-flex">
                         <b-nav-item href="app.html">The App</b-nav-item>
+                        <!-- <b-nav-item href="company.html">The Company</b-nav-item> -->
                         <b-nav-item v-for="item in navItems" :key="item.id" :href="item.url || '#'" @click="item.url ? null : scrollTo(item.id)">{{ item.text }}</b-nav-item>
                     </b-navbar-nav>
                     <b-navbar-nav>
                         <b-nav-item class="d-none d-lg-block ml-3">
-                            <div class="navbar-donate-button">
+                            <!-- <div class="navbar-donate-button">
                                 <div id="donate-button-navbar"></div>
-                            </div>
+                            </div> -->
                             <!-- <b-button href="index.html#donations" class="btn-donate">Donate</b-button> -->
                         </b-nav-item>
                         <b-navbar-toggle target="nav-collapse" class="d-lg-none"></b-navbar-toggle>
@@ -127,11 +128,12 @@
             <b-collapse id="nav-collapse" is-nav>
                 <b-navbar-nav class="d-lg-none">
                     <b-nav-item href="app.html">The App</b-nav-item>
+                    <!-- <b-nav-item href="company.html">The Company</b-nav-item> -->
                     <b-nav-item v-for="item in navItems" :key="item.id" :href="item.url || '#'" @click="item.url ? null : scrollTo(item.id)">{{ item.text }}</b-nav-item>
                     <b-nav-item>
-                        <div class="navbar-donate-button-mobile">
+                        <!-- <div class="navbar-donate-button-mobile">
                             <div id="donate-button-navbar-mobile"></div>
-                        </div>
+                        </div> -->
                         <!-- <b-button href="index.html#donations" class="btn-donate w-100 mt-2">Donate</b-button> -->
                     </b-nav-item>
                 </b-navbar-nav>
@@ -191,7 +193,7 @@
                     <p class="lead">Our app provides comprehensive tools to help you navigate legal challenges and stay safe in threatening situations.</p>
                 </div>
                 <b-row>
-                    <b-col v-for="feature in appFeatures" :key="feature.id" md="6" lg="4" class="mb-4">
+                    <b-col v-for="feature in appFeatures" :key="feature.id" md="6" lg="6" class="mb-4">
                         <b-card class="feature-card">
                             <div class="text-center mb-3">
                                 <b-icon :icon="feature.icon" font-scale="2.5" variant="secondary"></b-icon>
@@ -274,7 +276,11 @@
         </section>
 
         <footer class="text-center p-4" style="background-color: var(--primary-color); color: var(--light-color);">
-            <p>&copy;2025 Hey Justice - <a href="index.html" class="text-light">Back to Home</a></p>
+            <p class="mb-0">&copy;2025 Hey Justice —
+                <a href="index.html" class="text-light">Home</a>
+                &nbsp;·&nbsp;
+                <!-- <a href="company.html" class="text-light">The Company</a> -->
+            </p>
         </footer>
     </div>
 
@@ -284,8 +290,7 @@
             data: {
                 isScrolled: false,
                 navItems: [
-                    { id: 'partners', text: 'Partners', url: 'index.html#partners' },
-                    { id: 'team', text: 'Team', url: 'index.html#team' },
+                    { id: 'partners', text: 'Partners', url: 'index.html#contact' },
                     { id: 'contact', text: 'Contact', url: 'app.html#contact' }
                 ],
                 userPersonas: [
@@ -295,10 +300,11 @@
                         icon: 'person-badge',
                         description: 'Communities navigating criminal and civil legal challenges.',
                         needs: [
-                            'Court date reminders',
                             'Help understanding legal documents', 
-                            'Safety tools for police interactions',
-                            'Affordable legal representation'
+                            'Safety tools for unsafe situations',
+                            
+                            'Emergency contact management',
+                            'Live audio streaming',
                         ]
                     },
                     {
@@ -348,7 +354,7 @@
                         id: 2,
                         title: 'Legal Document Scanner',
                         icon: 'file-text',
-                        description: 'Capture and analyze legal documents with AI-powered translation and deadline detection.'
+                        description: 'Capture and analyze legal documents with AI-powered translation.'
                     },
                     {
                         id: 3,
@@ -356,18 +362,18 @@
                         icon: 'telephone',
                         description: 'Set up trusted emergency contacts who will receive alerts and your live location if you encounter a high-risk situation, so they can respond quickly.'
                     },
-                    {
-                        id: 4,
-                        title: 'Lawyer Finder',
-                        icon: 'briefcase',
-                        description: 'Connect with qualified, affordable legal representation in your area and practice needs.'
-                    },
-                    {
-                        id: 5,
-                        title: 'Court Reminders',
-                        icon: 'calendar',
-                        description: 'Never miss important dates with automated reminders and calendar integration.'
-                    },
+                    // {
+                    //     id: 4,
+                    //     title: 'Lawyer Finder ',
+                    //     icon: 'briefcase',
+                    //     description: 'Connect with qualified, affordable legal representation in your area and practice needs.'
+                    // },
+                    // {
+                    //     id: 5,
+                    //     title: 'Court Reminders',
+                    //     icon: 'calendar',
+                    //     description: 'Never miss important dates with automated reminders and calendar integration.'
+                    // },
                     {
                         id: 6,
                         title: 'Live Audio Streaming',
@@ -393,8 +399,8 @@
                         features: [
                             'Photo capture of multiple document pages',
                             'Text extraction and GPT analysis',
-                            'Summary and translation in English and Spanish',
-                            'Automatic deadline detection and calendar integration'
+                            // 'Summary and translation in English and Spanish',
+                            // 'Automatic deadline detection and calendar integration'
                         ]
                     },
                     {
@@ -404,7 +410,7 @@
                         features: [
                             'SMS confirmation for new contacts',
                             'Primary contact designation',
-                            'Language preference settings',
+                            // 'Language preference settings',
                             'Cross-notification between contacts'
                         ]
                     },
@@ -441,36 +447,36 @@
     
     <!-- Initialize navbar PayPal buttons -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Only initialize if the PayPal SDK is loaded
-            if (typeof PayPal !== 'undefined' && typeof PayPal.Donation !== 'undefined') {
-                // Initialize desktop navbar button
-                if (document.getElementById('donate-button-navbar')) {
-                    PayPal.Donation.Button({
-                        env: 'production',
-                        hosted_button_id: 'NXYEN3LAX8NGE',
-                        image: {
-                            src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif',
-                            alt: 'Donate with PayPal button',
-                            title: 'PayPal - The safer, easier way to pay online!',
-                        }
-                    }).render('#donate-button-navbar');
-                }
+        // document.addEventListener('DOMContentLoaded', function() {
+        //     // Only initialize if the PayPal SDK is loaded
+        //     if (typeof PayPal !== 'undefined' && typeof PayPal.Donation !== 'undefined') {
+        //         // Initialize desktop navbar button
+        //         if (document.getElementById('donate-button-navbar')) {
+        //             PayPal.Donation.Button({
+        //                 env: 'production',
+        //                 hosted_button_id: 'NXYEN3LAX8NGE',
+        //                 image: {
+        //                     src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif',
+        //                     alt: 'Donate with PayPal button',
+        //                     title: 'PayPal - The safer, easier way to pay online!',
+        //                 }
+        //             }).render('#donate-button-navbar');
+        //         }
                 
-                // Initialize mobile navbar button
-                if (document.getElementById('donate-button-navbar-mobile')) {
-                    PayPal.Donation.Button({
-                        env: 'production',
-                        hosted_button_id: 'NXYEN3LAX8NGE',
-                        image: {
-                            src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif',
-                            alt: 'Donate with PayPal button',
-                            title: 'PayPal - The safer, easier way to pay online!',
-                        }
-                    }).render('#donate-button-navbar-mobile');
-                }
-            }
-        });
+        //         // Initialize mobile navbar button
+        //         if (document.getElementById('donate-button-navbar-mobile')) {
+        //             PayPal.Donation.Button({
+        //                 env: 'production',
+        //                 hosted_button_id: 'NXYEN3LAX8NGE',
+        //                 image: {
+        //                     src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif',
+        //                     alt: 'Donate with PayPal button',
+        //                     title: 'PayPal - The safer, easier way to pay online!',
+        //                 }
+        //             }).render('#donate-button-navbar-mobile');
+        //         }
+        //     }
+        // });
     </script>
 </body>
 

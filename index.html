@@ -37,7 +37,7 @@
 
     <!-- Google Fonts -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;500;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Roboto:wght@400;500;700&display=swap"
         rel="stylesheet">
 
     <!-- Custom Fonts -->
@@ -118,14 +118,15 @@
                 </b-navbar-brand>
                 <div class="d-flex align-items-center">
                     <b-navbar-nav class="d-none d-lg-flex">
+                        <!-- <b-nav-item href="company.html">The Company</b-nav-item> -->
                         <b-nav-item v-for="item in navItems" :key="item.id" :href="item.url || '#'"
                             @click="item.url ? null : scrollTo(item.id)">{{ item.text }}</b-nav-item>
                     </b-navbar-nav>
                     <b-navbar-nav>
                         <b-nav-item class="d-none d-lg-block ml-3">
-                            <div class="navbar-donate-button">
+                            <!-- <div class="navbar-donate-button">
                                 <div id="donate-button-navbar"></div>
-                            </div>
+                            </div> -->
                             <!-- <b-button @click="scrollTo('donations')" class="btn-donate">Donate</b-button> -->
                         </b-nav-item>
                         <b-navbar-toggle target="nav-collapse" class="d-lg-none"></b-navbar-toggle>
@@ -134,12 +135,13 @@
             </div>
             <b-collapse id="nav-collapse" is-nav>
                 <b-navbar-nav class="d-lg-none">
+                    <!-- <b-nav-item href="company.html">The Company</b-nav-item> -->
                     <b-nav-item v-for="item in navItems" :key="item.id" :href="item.url || '#'"
                         @click="item.url ? null : scrollTo(item.id)">{{ item.text }}</b-nav-item>
                     <b-nav-item>
-                        <div class="navbar-donate-button-mobile">
+                        <!-- <div class="navbar-donate-button-mobile">
                             <div id="donate-button-navbar-mobile"></div>
-                        </div>
+                        </div> -->
                         <!-- <b-button @click="scrollTo('donations')" class="btn-donate w-100 mt-2">Donate</b-button> -->
                     </b-nav-item>
                 </b-navbar-nav>
@@ -147,91 +149,88 @@
         </b-navbar>
 
         <section id="hero" class="hero-section">
-            <b-container>
-                <b-row align-v="center" class="d-flex flex-column-reverse flex-sm-row">
-                    <b-col class="d-flex justify-content-center col-sm-5 pt-4">
-                        <!-- <img src="images/lady-justice-grey.png" class="img-fluid hero-image" alt="Lady Justice"> -->
-                        <iframe src="https://player.vimeo.com/video/1124505630?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="350" height="350" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="hey-justice-intro"></iframe>
-
-                    </b-col>
-                    <b-col class="col-sm-7">
-                        <!-- <p class="section-lead-in d-none d-md-block">Justice is not just a concept. It's a tool that people can use.</p>
-                         -->
-                         <h1>Hey Justice!</h1>
-                         <p>A Legal App that puts an advocate in your pocket.</p>
-                         <div>
+            <div class="hero-bg-image"></div>
+            <div class="hero-overlay"></div>
+            <b-container class="hero-content">
+                <b-row align-v="center" class="justify-content-center text-center">
+                    <b-col md="9" lg="7">
+                        <h1>Every detail, on the record</h1>
+                        <p>Hey Justice helps your loved ones keep peace of mind and coordinate care in dangerous situations.</p>
+                        <div class="hero-actions">
                             <b-button href="app.html" variant="primary" size="lg">About the app</b-button>
-                            <b-button href="index.html#team" variant="outline-secondary" size="lg">Meet the
-                                team</b-button>
+                            <!-- <b-button href="company.html" variant="outline-dark" size="lg">Meet the team</b-button> -->
                         </div>
                     </b-col>
                 </b-row>
             </b-container>
         </section>
 
+        <!-- <section id="hero-video" class="hero-video-section">
+            <div class="hero-video-wrapper">
+                <iframe src="https://player.vimeo.com/video/1124505630?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="hey-justice-intro"></iframe>
+            </div>
+        </section> -->
+
         <section id="company-bio" class="section company-bio-bg">
             <b-container>
                 <div class="section-header">
 
                     <div class="company-bio-content row">
-                        <div class="text-center mb-5 col-md-5">
+                        <div class="text-center mb-5 col-md-5 scroll-reveal slide-from-left">
                             <img src="images/justice-heart-balanced-logo-gold-removebg-preview.png" alt="Hey Justice Logo"
                                 class="img-fluid  p-2 p-md-0" style="max-width: 100%;">
                         </div>
-                        <div class="col-md-7">
+                        <div class="col-md-7 scroll-reveal slide-from-left">
                             <div class="company-bio-content-inner">
-                                <h2 class="text-left">Introducing</h2>
-                                <p class="text-left"><b>Our Mission:</b> Hey Justice empowers diverse communities
-                                    with accessible, culturally fluent legal support through smart mobile first
-                                    technology. Making justice not just a concept, but a tool people can use. </p>
-                                <p class="text-left"><b>Our Purpose:</b> Hey Justice bridges legal access gaps,
-                                    humanizes technology, and helps navigate the law.</p>
-                                <b-button href="index.html#team" variant="secondary" size="lg" class="text-left">Learn
-                                    more</b-button>
+                                <h2 class="text-left">Introducing Hey Justice</h2>
+                                <p class="text-left">Hey Justice empowers communities through smart, mobile-first technology. We turn justice from a concept into a tool people can actually use — translating legal complexity into plain language and giving everyday people the means to protect themselves and their loved ones.</p>
+                                <!-- <p class="text-left">Our purpose is to bridge the justice gap by humanizing technology — making the law clear, navigable, and on your side.</p> -->
+                                <!-- <b-button href="company.html" variant="secondary" size="lg" class="text-left">Learn
+                                    more</b-button> -->
                             </div>
                         </div>
                     </div>
                 </div>
                 <b-row class="mb-5 mt-md-5 pt-md-4">
-                    <b-col md="4" class="mb-4 use-case-col">
+                    <b-col md="4" class="mb-4 use-case-col scroll-reveal slide-from-left">
                         <div class="use-case-icon">
                             <b-icon-person font-scale="3" variant="secondary"></b-icon-person>
                         </div>
                         <b-card class="use-case-card h-100">
                             <h5 class="text-center">For Individuals</h5>
                             <ul class="text-left">
-                                <li>Understand legal documents in plain language</li>
-                                <li>Track court dates with automated reminders</li>
-                                <li>Connect with affordable lawyers</li>
-                                <li>Access safety tools for police interactions</li>
+                                <li>Access safety tools for unsafe situations</li>
+                                <li>Record audio during unsafe situations</li>
+                                <li>Log incidents as they happen</li>
+                                <li>Send emergency alerts to your trusted circle</li>
                             </ul>
                         </b-card>
                     </b-col>
-                    <b-col md="4" class="mb-4 use-case-col">
+                    <b-col md="4" class="mb-4 use-case-col scroll-reveal slide-from-bottom">
                         <div class="use-case-icon">
                             <b-icon-people font-scale="3" variant="secondary"></b-icon-people>
                         </div>
                         <b-card class="use-case-card h-100">
                             <h5 class="text-center">For Communities</h5>
                             <ul class="text-left">
-                                <li>Reduces barriers to legal representation</li>
-                                <li>Prevents missed court dates and confusion</li>
-                                <li>Builds confidence in justice system engagement</li>
-                                <li>Keeps loved ones informed about safety</li>
+                                <li><strong>Bridge the Justice Gap:</strong> Ensure every community member has the tools to navigate a complex legal landscape.</li>
+                                <!-- <li><strong>Reduce Client Anxiety:</strong> Eliminate the confusion of court schedules to prevent unnecessary legal complications.</li> -->
+                                <li><strong>Empower Agency:</strong> Build a sense of dignity and ownership for those engaging with the courts.</li>
+                                <li><strong>Prioritize Family Stability:</strong> Keep support networks connected and informed to ensure continuous safety.</li>
                             </ul>
                         </b-card>
                     </b-col>
-                    <b-col md="4" class="mb-4 use-case-col">
+                    <b-col md="4" class="mb-4 use-case-col scroll-reveal slide-from-right">
                         <div class="use-case-icon">
                             <b-icon-briefcase font-scale="3" variant="secondary"></b-icon-briefcase>
                         </div>
                         <b-card class="use-case-card h-100">
                             <h5 class="text-center">For Partners</h5>
                             <ul class="text-left">
-                                <li>Scale support to serve more clients efficiently</li>
-                                <li>Extend outreach to diverse communities</li>
-                                <li>Streamline case management processes</li>
-                                <li>Enhance client communication and follow-up</li>
+                                <li><strong>Expand Capacity for Justice:</strong> Increase your ability to represent more clients without sacrificing the quality of advocacy.</li>
+                                <!-- <li><strong>Bridge the Justice Gap:</strong> Deepen engagement with underserved populations and marginalized communities.</li> -->
+                                <li><strong>Optimize Legal Workflows:</strong> Simplify intake and case management to focus more time on litigation and advocacy.</li>
+                                <li><strong>Strengthen Client Support:</strong> Foster trauma-informed communication and consistent follow-up to ensure better outcomes.</li>
                             </ul>
                         </b-card>
                     </b-col>
@@ -245,8 +244,7 @@
                 <div class="section-header" style="margin-bottom: 10px;">
                     <h2>Why Hey Justice?</h2>
                     <p class="lead">Hey Justice gives people the tools, guidance, and confidence to navigate the legal system,
-                        understand court documents, and protect your rights. We make the law clear, accessible, and culturally 
-                        fluent so you can face legal challenges with knowledge and support.</p>
+                        understand court documents, and protect your rights. We make the law clear, accessible, so you can face legal challenges with knowledge and support.</p>
                     <div>
                         <b-button href="index.html#contact" variant="primary" size="lg">Partner with us</b-button>
                     </div>
@@ -267,7 +265,7 @@
         <section id="app-overview" class="section">
             <b-container>
                 <div class="section-header">
-                    <h2>We're creating an app to help</h2>
+                    <h2>Hey Justice can help keep you safe</h2>
                     <p class="lead">Hey Justice is a legal technology app, that makes the law accessible, clear and culturally relevant.</p>
                     <div class="cta-row d-flex flex-wrap justify-content-center align-items-center">
                         <b-button href="app.html" variant="primary" size="lg" class="mr-3 mb-2">Learn more</b-button>
@@ -295,6 +293,54 @@
                 </b-row>
             </b-container>
         </section>
+
+        <!-- <section id="how-it-works" class="section how-it-works-section">
+            <b-container>
+                <div class="section-header">
+                    <h2>How It Works</h2>
+                    <p class="lead">Hey Justice keeps you informed, prepared, and protected in three simple steps.</p>
+                </div>
+                <div class="workflow-steps">
+                    <div class="workflow-step scroll-reveal slide-from-left">
+                        <div class="workflow-step-number">1</div>
+                        <div class="workflow-step-icon">
+                            <b-icon icon="camera" font-scale="2.5" variant="light"></b-icon>
+                        </div>
+                        <h4>Capture</h4>
+                        <p>Document what matters in real time — scan legal papers with AI-powered analysis, record audio during unsafe encounters, and log incidents as they happen.</p>
+                    </div>
+                    <div class="workflow-connector d-none d-md-flex">
+                        <svg width="60" height="24" viewBox="0 0 60 24">
+                            <path d="M0 12 H50 L44 6 M50 12 L44 18" fill="none" stroke="#415A77" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="workflow-step scroll-reveal slide-from-bottom">
+                        <div class="workflow-step-number">2</div>
+                        <div class="workflow-step-icon">
+                            <b-icon icon="folder2-open" font-scale="2.5" variant="light"></b-icon>
+                        </div>
+                        <h4>Organize</h4>
+                        <p>Keep everything in one place — court dates with automated reminders, translated documents in plain language, and emergency contacts verified and ready.</p>
+                    </div>
+                    <div class="workflow-connector d-none d-md-flex">
+                        <svg width="60" height="24" viewBox="0 0 60 24">
+                            <path d="M0 12 H50 L44 6 M50 12 L44 18" fill="none" stroke="#415A77" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="workflow-step scroll-reveal slide-from-right">
+                        <div class="workflow-step-number">3</div>
+                        <div class="workflow-step-icon">
+                            <b-icon icon="broadcast" font-scale="2.5" variant="light"></b-icon>
+                        </div>
+                        <h4>Escalate</h4>
+                        <p>Alert your trusted circle instantly — send emergency notifications with your live location and audio stream so your people can respond when it counts.</p>
+                    </div>
+                </div>
+                <div class="text-center mt-5">
+                    <b-button href="app.html" variant="primary" size="lg">See Full App Features</b-button>
+                </div>
+            </b-container>
+        </section> -->
 
         <!-- <section id="partners" class="section">
             <b-container>
@@ -326,7 +372,7 @@
             <b-container>
                 <div class="section-header">
                     <h2>Invest in change</h2>
-                    <p class="lead">Keep Hey Justice running and accessible so you can get timely legal guidance, reminders, and tools when you need them most. Any contribution helps us stay here for you.</p>
+                    <p class="lead">Keep Hey Justice running and accessible so you can get timely legal guidance, reminders, and tools when you need them most.</p>
                 </div>
                 <b-row align-v="start">
                     <!-- <b-col md="6" class="mb-4 mb-md-0">
@@ -340,9 +386,9 @@
                         <b-card>
                             <h4>Support</h4>
                             <p class="lead">Keep Hey Justice at your fingertips, get the guidance, tools, and
-                                reminders you rely on. Support us with a one time or recurring contribution.</p>
+                                reminders you rely on.</p>
                             <!-- <b-button variant="success" size="lg" block>Donate Now</b-button> -->
-                            <div id="donate-button-container">
+                            <!-- <div id="donate-button-container">
                                 <div id="donate-button"></div>
                                 <script>
                                     document.addEventListener('DOMContentLoaded', function() {
@@ -359,7 +405,7 @@
                                         }
                                     });
                                 </script>
-                            </div>
+                            </div> -->
 
                         </b-card>
 
@@ -375,32 +421,15 @@
             </b-container>
         </section>
 
-        <section id="team" class="section">
+        <!-- <section id="company-cta" class="section">
             <b-container>
-                <div class="section-header">
-                    <h2>Meet The Founders</h2>
-
+                <div class="section-header scroll-reveal slide-from-bottom">
+                    <h2>Meet the company behind the app</h2>
+                    <p class="lead">Get to know the heart of Hey Justice — our mission, our purpose, and the team building tools that make justice clear, accessible, and human.</p>
+                    <b-button href="company.html" variant="primary" size="lg">Visit The Company</b-button>
                 </div>
-                <b-row class="justify-content-center">
-                    <b-col v-for="founder in founders" :key="founder.name" md="6" lg="5" class="team-member p-2">
-                        <img :src="founder.image" :alt="founder.name">
-                        <h4>{{ founder.name }}</h4>
-                        <h5 class="text-muted">{{ founder.title }}</h5>
-                        <div class="founder-socials d-flex align-items-center justify-content-center mb-3">
-                            <span v-for="social in founder.socials">
-                                <a v-if='social.service == "linkedin"' :href="social.link" target="_blank">
-                                    <b-icon-linkedin font-scale="2" variant="secondary"></b-icon-linkedin>
-                                </a>
-                            </span>
-                        </div>
-                        <p>{{ founder.bio }}</p>
-                    </b-col>
-                </b-row>
-                <!-- <div class="text-center mt-4">
-                    <b-button variant="primary" size="lg">Get Involved</b-button>
-                </div> -->
             </b-container>
-        </section>
+        </section> -->
 
         <section id="contact" class="section">
             <b-container>
@@ -424,7 +453,11 @@
         </section>
 
         <footer class="text-center p-4" style="background-color: var(--primary-color); color: var(--light-color);">
-            <p>&copy;2025 Hey Justice - <a href="app.html" class="text-light">View App Features</a></p>
+            <p class="mb-0">&copy;2025 Hey Justice —
+                <!-- <a href="company.html" class="text-light">The Company</a>
+                &nbsp;·&nbsp; -->
+                <a href="app.html" class="text-light">View App Features</a>
+            </p>
         </footer>
     </div>
 
@@ -435,8 +468,7 @@
                 isScrolled: false,
                 navItems: [
                     { id: 'app', text: "The App", url: 'app.html'},
-                    { id: 'partners', text: 'Partners', url: 'index.html#partners' },
-                    { id: 'team', text: 'Team', url: 'index.html#team' },
+                    { id: 'partners', text: 'Partners', url: 'index.html#contact' },
                     { id: 'contact', text: 'Contact', url: 'index.html#contact' }
                 ],
                 statistics: [
@@ -453,27 +485,27 @@
                     "Simplified legal documents translated into plain English or culturally fluent language.",
                     "Court date reminders and updates so users never miss important deadlines.",
                     "Affordable lawyer connections to expand access to trusted legal support.",
-                    "Safety tools, such as voice-activated recording during police stops and emergency alerts.",
+                    "Safety tools, such as voice-activated recording during unsafe situations and emergency alerts.",
                     "Record-clearing assistance to guide users through expungement and other post-conviction processes."
                 ],
                 appOverviewFeatures: [
                     {
                         id: 1,
-                        icon: 'file-text',
-                        title: 'Legal Document Help',
-                        description: 'Translate complex legal documents into plain, understandable language.'
+                        icon: 'exclamation-triangle',
+                        title: '"Hey Justice" Button',
+                        description: 'Instant emergency alerts to trusted contacts with location sharing and audio recording capabilities.'
                     },
-                    {
-                        id: 2,
-                        icon: 'calendar-check',
-                        title: 'Court Date Reminders',
-                        description: 'Never miss important deadlines with automated reminders and updates.'
-                    },
+                    // {
+                    //     id: 2,
+                    //     icon: 'file-text',
+                    //     title: 'Legal Document Scanner',
+                    //     description: 'Capture and analyze legal documents with AI-powered translation and deadline detection.'
+                    // },
                     {
                         id: 3,
                         icon: 'shield-check',
                         title: 'Safety Tools',
-                        description: 'Voice-activated recording and emergency alerts for police interactions.'
+                        description: 'Voice-activated recording and emergency alerts for unsafe situations.'
                     },
                 ],
                 targetOrgs: [
@@ -483,27 +515,22 @@
                     "NAACP Legal Defense Fund",
                     "Immigration Defense Project"
                 ],
-                founders: [
-                    {
-                        name: 'Danielle Bunker',
-                        title: 'CEO & Founder',
-                        image: 'images/home-bio-photo-danielle-bunkler.jpg',
-                        socials: [{service: 'linkedin', link: 'https://www.linkedin.com/in/danielle-bunker-5349a0311/'}],
-                        bio: 'Danielle Bunker is the CEO and Founder of Hey Justice, a legal tech startup dedicated to making legal aid more accessible and culturally fluent for diverse communities. With a background in political science and leadership across student and community organizations, Danielle brings both strategic vision and lived perspective to the work. She has led Hey Justice from concept to an emerging platform that simplifies legal processes into culturally fluent language and provides safety tools that alert trusted contacts during high stakes encounters.'
-                    },
-                    {
-                        name: 'David Bunker',
-                        title: 'COO & Founder',
-                        image: 'images/home-bio-photo-david-bunker.jpg',
-                        socials: [{service: 'linkedin', link: 'https://www.linkedin.com/in/david-bunker-74538526b/'}],
-                        bio: 'David Bunker is the COO of Hey Justice, a legal tech startup dedicated to making legal aid more accessible and user-friendly for diverse communities. With a background in cybersecurity and information technology, David brings strategic vision and operational expertise to the team, overseeing business operations, platform development, and cross-functional coordination. He has been instrumental in scaling Hey Justice from concept to an emerging platform that integrates AI-driven tools and safety features for users. David is passionate about building systems and processes that drive innovation, efficiency, and impact in the legal tech space.'
-                    }
-                ]
             },
             methods: {
                 handleScroll() {
                     this.isScrolled = window.scrollY > 50;
                     this.animateStatistics();
+                    this.revealOnScroll();
+                },
+                revealOnScroll() {
+                    const els = document.querySelectorAll('.scroll-reveal:not(.is-visible)');
+                    const trigger = window.innerHeight - 80;
+                    els.forEach(el => {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < trigger && rect.bottom > 0) {
+                            el.classList.add('is-visible');
+                        }
+                    });
                 },
                 animateStatistics() {
                     const statistics = document.querySelectorAll('.statistic');
@@ -563,6 +590,7 @@
             mounted() {
                 window.addEventListener('scroll', this.handleScroll);
                 this.handleScroll();
+                this.$nextTick(() => this.revealOnScroll());
             },
             beforeDestroy() {
                 window.removeEventListener('scroll', this.handleScroll);
@@ -573,36 +601,36 @@
     
     <!-- Initialize navbar PayPal buttons -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Only initialize if the PayPal SDK is loaded
-            if (typeof PayPal !== 'undefined' && typeof PayPal.Donation !== 'undefined') {
-                // Initialize desktop navbar button
-                if (document.getElementById('donate-button-navbar')) {
-                    PayPal.Donation.Button({
-                        env: 'production',
-                        hosted_button_id: 'NXYEN3LAX8NGE',
-                        image: {
-                            src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif',
-                            alt: 'Donate with PayPal button',
-                            title: 'PayPal - The safer, easier way to pay online!',
-                        }
-                    }).render('#donate-button-navbar');
-                }
+        // document.addEventListener('DOMContentLoaded', function() {
+        //     // Only initialize if the PayPal SDK is loaded
+        //     if (typeof PayPal !== 'undefined' && typeof PayPal.Donation !== 'undefined') {
+        //         // Initialize desktop navbar button
+        //         if (document.getElementById('donate-button-navbar')) {
+        //             PayPal.Donation.Button({
+        //                 env: 'production',
+        //                 hosted_button_id: 'NXYEN3LAX8NGE',
+        //                 image: {
+        //                     src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif',
+        //                     alt: 'Donate with PayPal button',
+        //                     title: 'PayPal - The safer, easier way to pay online!',
+        //                 }
+        //             }).render('#donate-button-navbar');
+        //         }
                 
-                // Initialize mobile navbar button
-                if (document.getElementById('donate-button-navbar-mobile')) {
-                    PayPal.Donation.Button({
-                        env: 'production',
-                        hosted_button_id: 'NXYEN3LAX8NGE',
-                        image: {
-                            src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif',
-                            alt: 'Donate with PayPal button',
-                            title: 'PayPal - The safer, easier way to pay online!',
-                        }
-                    }).render('#donate-button-navbar-mobile');
-                }
-            }
-        });
+        //         // Initialize mobile navbar button
+        //         if (document.getElementById('donate-button-navbar-mobile')) {
+        //             PayPal.Donation.Button({
+        //                 env: 'production',
+        //                 hosted_button_id: 'NXYEN3LAX8NGE',
+        //                 image: {
+        //                     src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif',
+        //                     alt: 'Donate with PayPal button',
+        //                     title: 'PayPal - The safer, easier way to pay online!',
+        //                 }
+        //             }).render('#donate-button-navbar-mobile');
+        //         }
+        //     }
+        // });
     </script>
 </body>
 

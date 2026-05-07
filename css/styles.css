@@ -19,14 +19,14 @@ body {
 }
 
 h1, h2 {
-    font-family: "Libre Baskerville", serif;
-    font-weight: 500;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
 }
 
 h3, h4, h5, h6 {
-    font-family: 'didot', serif;
+    font-family: 'Playfair Display', serif;
     font-style: italic;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 h2 {
@@ -66,12 +66,13 @@ h2 {
 
 /* Navigation */
 .navbar {
-    background-color: var(--nav-bg-color) !important;
+    background-color: transparent !important;
     padding: 10px 30px;
-    transition: padding 0.3s ease-in-out;
+    transition: padding 0.3s ease-in-out, background-color 0.3s ease-in-out;
 }
 .navbar.navbar-scrolled {
     padding: 0px 30px;
+    background-color: var(--nav-bg-color) !important;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 .navbar-brand img {
@@ -113,48 +114,124 @@ h2 {
 
 /* Hero Section */
 .hero-section {
-    background-color: #ffffff;
-    color: #333333;
-    min-height: 70vh;
+    position: relative;
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    padding: 100px 0 60px 0;
-    text-align: left;
+    justify-content: center;
+    padding: 0;
+    margin-top: -70px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.hero-bg-image {
+    position: absolute;
+    inset: 0;
+    background: url('../images/white-building-with-columns.jpg') no-repeat top center;
+    background-size: cover;
+    z-index: 0;
+}
+
+/* Hero Video Section */
+.hero-video-section {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.hero-video-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+}
+
+.hero-video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.6) 40%,
+        rgba(255, 255, 255, 0.85) 100%
+    );
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    padding-top: 300px;
+    padding-bottom: 80px;
+}
+
+.hero-section h1 {
+    font-size: 3.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+}
+
+.hero-section p {
+    font-size: 1.4rem;
+    max-width: 560px;
+    margin: 0 auto 30px;
+    color: #444444;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-section .btn {
+    margin-top: 0;
+    margin-right: 0;
+    padding: 12px 32px;
+    font-weight: 600;
+    border-radius: 6px;
 }
 
 @media (max-width: 768px) {
     .hero-section {
-        padding: 100px 0 30px 0;
+        min-height: 80vh;
+        top: 150px;
+    }
+    .hero-content {
+        padding-top: 120px;
+        padding-bottom: 50px;
+    }
+    .hero-section h1 {
+        font-size: 2.6rem;
+    }
+    .hero-section p {
+        font-size: 1.2rem;
     }
     .section {
         padding: 30px 0;
     }
+
+    .company-bio-content {
+        padding-top: 60px;
+    }
 }
 
-.hero-section h1 {
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: var(--primary-color);
-    margin-bottom: 20px;
-}
-
-.hero-section p {
-    font-size: 1.6rem;
-    max-width: 500px;
-    color: #666666;
-}
-.hero-section p.section-lead-in {
-    font-size: 1rem;
-    font-style: italic;
-    color: #acacac;
-    margin-bottom: 0px;
-}
-
-.hero-section .btn {
-    margin-top: 15px;
-    margin-right: 15px;
-}
 .hero-image {
     max-height: 450px;
 }
@@ -569,4 +646,184 @@ h2 {
     padding: 20px;
     margin-bottom: 20px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* Scroll-reveal: in-house slide/fade transition driven by handleScroll() */
+.scroll-reveal {
+    opacity: 0;
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    will-change: opacity, transform;
+}
+.scroll-reveal.slide-from-left { transform: translate3d(-60px, 0, 0); }
+.scroll-reveal.slide-from-right { transform: translate3d(60px, 0, 0); }
+.scroll-reveal.slide-from-bottom { transform: translate3d(0, 40px, 0); }
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal,
+    .scroll-reveal.slide-from-left,
+    .scroll-reveal.slide-from-right,
+    .scroll-reveal.slide-from-bottom {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Lightened body copy in the home Introducing block */
+#company-bio .company-bio-content-inner p {
+    color: #eef0f2;
+}
+#company-bio .company-bio-content-inner h2 {
+    white-space: nowrap;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    line-height: 1.2;
+}
+@media (max-width: 768px) {
+    #company-bio .company-bio-content-inner h2 {
+        white-space: normal;
+        font-size: 1.6rem;
+    }
+}
+
+/* How It Works Workflow Section */
+.how-it-works-section {
+    background-color: #f8f9fa;
+}
+
+.workflow-steps {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+}
+
+.workflow-step {
+    flex: 1;
+    max-width: 280px;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+}
+
+.workflow-step-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--light-color);
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-family-headings);
+}
+
+.workflow-step-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    box-shadow: 0 8px 24px rgba(13, 27, 42, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.workflow-step:hover .workflow-step-icon {
+    transform: scale(1.08);
+    box-shadow: 0 12px 32px rgba(13, 27, 42, 0.35);
+}
+
+.workflow-step h4 {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-style: normal;
+    font-family: var(--font-family-headings);
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.workflow-step p {
+    color: #555555;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.workflow-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 60px;
+}
+
+@media (max-width: 767px) {
+    .workflow-steps {
+        flex-direction: column;
+        align-items: center;
+    }
+    .workflow-step {
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+/* Shared placeholder avatar for open roles */
+.team-member-photo-placeholder {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    border: 4px dashed var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f6f8;
+    color: var(--accent-color);
+}
+
+/* Company page */
+.company-page .company-page-hero {
+    background: linear-gradient(to right, rgba(13, 27, 42, 0.65), rgba(9, 19, 31, 0.92)), url('../images/legal-books-silhouettes.jpg') no-repeat center center;
+    background-size: cover;
+    color: white;
+    min-height: 46vh;
+    display: flex;
+    align-items: center;
+    padding: 130px 0 56px;
+}
+.company-page .company-block {
+    margin-bottom: 36px;
+}
+.company-page .company-block__title {
+    font-size: 2rem;
+    margin-bottom: 6px;
+    color: var(--primary-color);
+}
+.company-page .company-block__lede {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 12px;
+}
+.company-page .philosophy-card {
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 6px 18px rgba(13, 27, 42, 0.08);
+    border-top: 4px solid var(--accent-color);
+    height: 100%;
+}
+.company-page .why-tagline {
+    font-size: 1.2rem;
+    margin-top: 12px;
+    color: var(--primary-color);
 }
