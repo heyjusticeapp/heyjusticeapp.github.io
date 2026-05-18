@@ -122,14 +122,8 @@
                         <b-nav-item v-for="item in navItems" :key="item.id" :href="item.url || '#'"
                             @click="item.url ? null : scrollTo(item.id)">{{ item.text }}</b-nav-item>
                     </b-navbar-nav>
-                    <b-navbar-nav>
-                        <b-nav-item class="d-none d-lg-block ml-3">
-                            <!-- <div class="navbar-donate-button">
-                                <div id="donate-button-navbar"></div>
-                            </div> -->
-                            <!-- <b-button @click="scrollTo('donations')" class="btn-donate">Donate</b-button> -->
-                        </b-nav-item>
-                        <b-navbar-toggle target="nav-collapse" class="d-lg-none"></b-navbar-toggle>
+                    <b-navbar-nav class="align-items-center">
+                        <b-navbar-toggle target="nav-collapse" class="d-lg-none" aria-label="Open menu"></b-navbar-toggle>
                     </b-navbar-nav>
                 </div>
             </div>
@@ -138,12 +132,6 @@
                     <!-- <b-nav-item href="company.html">The Company</b-nav-item> -->
                     <b-nav-item v-for="item in navItems" :key="item.id" :href="item.url || '#'"
                         @click="item.url ? null : scrollTo(item.id)">{{ item.text }}</b-nav-item>
-                    <b-nav-item>
-                        <!-- <div class="navbar-donate-button-mobile">
-                            <div id="donate-button-navbar-mobile"></div>
-                        </div> -->
-                        <!-- <b-button @click="scrollTo('donations')" class="btn-donate w-100 mt-2">Donate</b-button> -->
-                    </b-nav-item>
                 </b-navbar-nav>
             </b-collapse>
         </b-navbar>
@@ -154,7 +142,7 @@
             <b-container class="hero-content">
                 <b-row align-v="center" class="justify-content-center text-center">
                     <b-col md="9" lg="7">
-                        <h1>Every detail, on the record</h1>
+                        <h1>Legal support and safety tools in one app</h1>
                         <p>Hey Justice helps your loved ones keep peace of mind and coordinate care in dangerous situations.</p>
                         <div class="hero-actions">
                             <b-button href="app.html" variant="primary" size="lg">About the app</b-button>
@@ -468,7 +456,6 @@
                 isScrolled: false,
                 navItems: [
                     { id: 'app', text: "The App", url: 'app.html'},
-                    { id: 'partners', text: 'Partners', url: 'index.html#contact' },
                     { id: 'contact', text: 'Contact', url: 'index.html#contact' }
                 ],
                 statistics: [

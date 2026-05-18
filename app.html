@@ -103,7 +103,7 @@
 
 <body>
     <div id="app" class="app-page">
-        <b-navbar toggleable="lg" type="light" fixed="top" :class="{ 'navbar-scrolled': isScrolled }">
+        <b-navbar toggleable="lg" :type="isScrolled ? 'light' : 'dark'" fixed="top" :class="{ 'navbar-scrolled': isScrolled }">
             <div class="d-flex justify-content-between align-items-center w-100">
                 <b-navbar-brand href="index.html">
                     <img src="images/justice-heart-balanced-logo-gold-removebg-preview.png" alt="Hey Justice Logo">
@@ -114,14 +114,8 @@
                         <!-- <b-nav-item href="company.html">The Company</b-nav-item> -->
                         <b-nav-item v-for="item in navItems" :key="item.id" :href="item.url || '#'" @click="item.url ? null : scrollTo(item.id)">{{ item.text }}</b-nav-item>
                     </b-navbar-nav>
-                    <b-navbar-nav>
-                        <b-nav-item class="d-none d-lg-block ml-3">
-                            <!-- <div class="navbar-donate-button">
-                                <div id="donate-button-navbar"></div>
-                            </div> -->
-                            <!-- <b-button href="index.html#donations" class="btn-donate">Donate</b-button> -->
-                        </b-nav-item>
-                        <b-navbar-toggle target="nav-collapse" class="d-lg-none"></b-navbar-toggle>
+                    <b-navbar-nav class="align-items-center">
+                        <b-navbar-toggle target="nav-collapse" class="d-lg-none" aria-label="Open menu"></b-navbar-toggle>
                     </b-navbar-nav>
                 </div>
             </div>
@@ -130,12 +124,6 @@
                     <b-nav-item href="app.html">The App</b-nav-item>
                     <!-- <b-nav-item href="company.html">The Company</b-nav-item> -->
                     <b-nav-item v-for="item in navItems" :key="item.id" :href="item.url || '#'" @click="item.url ? null : scrollTo(item.id)">{{ item.text }}</b-nav-item>
-                    <b-nav-item>
-                        <!-- <div class="navbar-donate-button-mobile">
-                            <div id="donate-button-navbar-mobile"></div>
-                        </div> -->
-                        <!-- <b-button href="index.html#donations" class="btn-donate w-100 mt-2">Donate</b-button> -->
-                    </b-nav-item>
                 </b-navbar-nav>
             </b-collapse>
         </b-navbar>
@@ -290,7 +278,6 @@
             data: {
                 isScrolled: false,
                 navItems: [
-                    { id: 'partners', text: 'Partners', url: 'index.html#contact' },
                     { id: 'contact', text: 'Contact', url: 'app.html#contact' }
                 ],
                 userPersonas: [
